@@ -52,3 +52,9 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 * `$7e2531…32`: will be used to extend market timer in v039 (unused trade good in vanilla)
 * `$??????`: will DMA copy from `$??????` so we can read settings from WRAM (auto-tracking RA with snes9x core)
 * `$??????`: flags to determine which call bead spells should be visible in the auto-tracker
+
+### Possibly unused RAM
+* `$7e2557` to `$7e2833` seems to be unused
+* save file needs to grow by `7e2557-7e2533+whatever_we_need = 36+whatever_we_need` to be used for flags
+  * 7e2531-32 are unused, but already part of SRAM loaded
+  * 36 bytes from 7e2533-56 are in use, but can probably be saved/restored to/from SRAM without side effects
