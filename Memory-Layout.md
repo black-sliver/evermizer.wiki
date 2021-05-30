@@ -56,5 +56,5 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 ### Possibly unused RAM
 * `$7e2557` to `$7e2833` seems to be unused
 * save file needs to grow by `7e2557-7e2533+whatever_we_need = 36+whatever_we_need` to be used for flags
-  * 7e2531-32 are unused, but already part of SRAM loaded
+  * 7e2531-32 are unused, but already part of SRAM save/load
   * 36 bytes from 7e2533-56 are in use, but can probably be saved/restored to/from SRAM without side effects
