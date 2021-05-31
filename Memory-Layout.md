@@ -52,7 +52,7 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 * ~~`$7e2531…32`: will be used to extend market timer in v039 (unused trade good in vanilla)~~
 * `$??????`: will DMA copy from `$??????` so we can read settings from WRAM (auto-tracking RA with snes9x core)
 * `$??????`: flags to determine which call bead spells should be visible in the auto-tracker
-* `$7e2572…76`: 35 bits = 5 bytes for alchemy drops (set when checking alchemist, order of vanilla spells, required for multiworld) in v039?
+* `$7e2572…76`: 35 bits = 5 bytes for alchemy checks (set when checking alchemist, order of vanilla spells, required for multiworld) in v039?
 * `$7e2570…71`: will be used to extend market timer in v039
 
 ### Possibly unused RAM
