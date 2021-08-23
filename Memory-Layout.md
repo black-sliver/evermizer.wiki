@@ -22,7 +22,12 @@ see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:RO
 * `$f10000…$f17fff`: patches to engine (code, call/jmp here from engine):
   + `$f10000`: weapon/attack experience modifier
   + `$??????`: update call bead flags (see [RAM Layout](#ram-layout))
-* `$??????`: Put settings, seed ~~and spell mapping~~ here (for auto-tracking)
+* `$??????`: 48B seed and settings (for auto-tracking), will be copied to `$7e2580…af`:
+  + 8 bytes seed (64bit int in SNES byte order, so +0 is LSB, +7 is MSB)
+  + 3 bytes ASCII version (e.g. `040`)
+  + 1 byte reserved `0`
+  + 1 byte flags (`&1` = mystery)
+  + up to 35 bytes ASCII settings (null terminated)
 
 
 ## RAM Layout
@@ -51,11 +56,19 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
     ```
 * ~~`$7e2531…32`: will be used to extend market timer in v039 (unused trade good in vanilla)~~
 * `$7e2531…32`: reserved for *energy core fragments*
-* `$??????`: will DMA copy from `$??????` so we can read settings from WRAM (auto-tracking RA with snes9x core)
+* `$7e2538…6b`: 4 slot multiworld send queue
 * `$7e256c…6d?`: flags to determine which call bead spells should be visible in the auto-tracker
-* `$7e256e…6f?`: multiworld "last received item id" for resync
-* `$7e2570…71`: will be used to extend market timer in v040
-* `$7e2572…76`: 35 bits = 5 bytes for alchemy checks (set when checking alchemist, order of vanilla spells, required for multiworld) in v040?
+* `$7e256e…6f`: will be used to extend market timer in v040
+* `$7e2570…74`: 35 bits = 5 bytes for alchemy checks (set when checking alchemist, order of vanilla spells, required for multiworld) in v040?
+* `$7e2575…76`: multiworld "last received item ID" for resync
+* `$7e2577…7f`: reserved for multiworld communication
+  + 1B Reserved
+  + 2B PC -> Game: Received item ID (Game should ignore the item if != last received +1 and AP client should resync)
+  + 2B PC -> Game: Amount
+  + 2B PC -> Game: In-game Item ID (Game clears this when ready for the next and increments "last received item ID")
+  + 2B Game -> PC: Location ID (PC clears this when ready for the next)
+* `$7e2580…af`: will DMA copy 48B from `$??????..??` so we can read settings from WRAM (auto-tracking RA with snes9x core)
+* `$7e25b0…bf`: reserved
 
 ### Possibly unused RAM
 * `$7e2557` to `$7e2833` seems to be unused
@@ -63,4 +76,4 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
   * 7e2531-32 are unused, but already part of SRAM save/load
   * 36 bytes from 7e2533-56 are in use, but can probably be saved/restored to/from SRAM without side effects
   * see above for how we map added bytes
-  * for now we reserve 32 bytes `$7e2557…76`, 11 bytes from the back reserved (see above)
+  * for now we reserve 32 bytes `$7e2557…76`, 19 bytes from the back occupied, 13 from front still free
