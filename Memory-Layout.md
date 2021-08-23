@@ -52,9 +52,9 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 * ~~`$7e2531…32`: will be used to extend market timer in v039 (unused trade good in vanilla)~~
 * `$7e2531…32`: reserved for *energy core fragments*
 * `$??????`: will DMA copy from `$??????` so we can read settings from WRAM (auto-tracking RA with snes9x core)
+* `$7e256e…6f?`: flags to determine which call bead spells should be visible in the auto-tracker
 * `$7e2570…71`: will be used to extend market timer in v040
 * `$7e2572…76`: 35 bits = 5 bytes for alchemy checks (set when checking alchemist, order of vanilla spells, required for multiworld) in v040?
-* `$7e2577…7?`: flags to determine which call bead spells should be visible in the auto-tracker
 
 ### Possibly unused RAM
 * `$7e2557` to `$7e2833` seems to be unused
@@ -62,3 +62,4 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
   * 7e2531-32 are unused, but already part of SRAM save/load
   * 36 bytes from 7e2533-56 are in use, but can probably be saved/restored to/from SRAM without side effects
   * see above for how we map added bytes
+  * for now we reserve 32 bytes `$7e2557…76`, 9 bytes from the back reserved (see above)
