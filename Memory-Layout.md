@@ -22,12 +22,15 @@ see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:RO
 * `$f10000…$f17fff`: patches to engine (code, call/jmp here from engine):
   + `$f10000`: weapon/attack experience modifier
   + `$??????`: update call bead flags (see [RAM Layout](#ram-layout))
-* `$??????`: 48B seed and settings (for auto-tracking), will be copied to `$7e2580…af`:
+* `$??????`: 48B seed and settings (for auto-tracking), will be copied to `$7e25c0…ef`:
   + 8 bytes seed (64bit int in SNES byte order, so +0 is LSB, +7 is MSB)
   + 3 bytes ASCII version (e.g. `040`)
   + 1 byte reserved `0`
   + 1 byte flags (`&1` = mystery)
   + up to 35 bytes ASCII settings (null terminated)
+* `$??????`: 32B multiworld seed and settings, will be copied to `$7e2580…9f`:
+  + 16 bytes seed (128bit int in SNES byte order)
+  + 16 byte UTF8 slot name
 
 
 ## RAM Layout
@@ -67,8 +70,10 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
   + 2B PC -> Game: Amount
   + 2B PC -> Game: In-game Item ID (Game clears this when ready for the next and increments "last received item ID")
   + 2B Game -> PC: Location ID (PC clears this when ready for the next)
-* `$7e2580…af`: will DMA copy 48B from `$??????..??` so we can read settings from WRAM (auto-tracking RA with snes9x core)
-* `$7e25b0…bf`: reserved
+* `$7e2580…9f`: will DMA copy 32B from `$??????..??`: Multiworld seed and slot (for RA with snes9x core)
+* `$7e25a0…bf`: 16B reserved
+* `$7e25c0…ef`: will DMA copy 48B from `$??????..??`: Game seed and settings (auto-tracking; for RA with snes9x core)
+* `$7e25f0…ff`: 8B reserved
 
 ### Possibly unused RAM
 * `$7e2557` to `$7e2833` seems to be unused
