@@ -22,15 +22,16 @@ see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:RO
 * `$f10000…$f17fff`: patches to engine (code, call/jmp here from engine):
   + `$f10000`: weapon/attack experience modifier
   + `$??????`: update call bead flags (see [RAM Layout](#ram-layout))
-* `$??????`: 48B seed and settings (for auto-tracking), will be copied to `$7e25c0…ef`:
+* `$fd0000…2f`: 48B seed and settings (for auto-tracking), will be copied to `$7e2600…2f`:
   + 8 bytes seed (64bit int in SNES byte order, so +0 is LSB, +7 is MSB)
   + 3 bytes ASCII version (e.g. `040`)
   + 1 byte reserved `0`
   + 1 byte flags (`&1` = mystery)
   + up to 35 bytes ASCII settings (null terminated)
-* `$??????`: 32B multiworld seed and settings, will be copied to `$7e2580…9f`:
-  + 16 bytes seed (128bit int in SNES byte order)
-  + 16 byte UTF8 slot name
+* `$fd0030…3f`: reserved `0`
+* `$fd0040…7f`: 64B multiworld seed and slot, will be copied to `$7e2640…7f`:
+  + 32 bytes UTF8 seed string (**optional** null termination)
+  + 32 byte UTF8 slot name (**optional** null termination)
 
 
 ## RAM Layout
@@ -59,21 +60,22 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
     ```
 * ~~`$7e2531…32`: will be used to extend market timer in v039 (unused trade good in vanilla)~~
 * `$7e2531…32`: reserved for *energy core fragments*
-* `$7e2538…6b`: 4 slot multiworld send queue
-* `$7e256c…6d?`: flags to determine which call bead spells should be visible in the auto-tracker
+* `$7e2533…56`: in use
+* `$7e2557…63`: free
+* `$7e2564…6b`: reserved (4 slot multiworld send queue; we'll most likely not use this)
+* `$7e256c…6d`: 4 4bit enums to determine which call bead spells should be visible in the auto-tracker; FIXME: chaos will still have to read the mapping
 * `$7e256e…6f`: will be used to extend market timer in v040
 * `$7e2570…74`: 35 bits = 5 bytes for alchemy checks (set when checking alchemist, order of vanilla spells, required for multiworld) in v040?
 * `$7e2575…76`: multiworld "last received item ID" for resync
 * `$7e2577…7f`: reserved for multiworld communication
   + 1B Reserved
-  + 2B PC -> Game: Received item ID (Game should ignore the item if != last received +1 and AP client should resync)
+  + 2B PC -> Game: Received item ID (Game should ignore the item if != last received +1 and PC should resync)
   + 2B PC -> Game: Amount
   + 2B PC -> Game: In-game Item ID (Game clears this when ready for the next and increments "last received item ID")
-  + 2B Game -> PC: Location ID (PC clears this when ready for the next)
-* `$7e2580…9f`: will DMA copy 32B from `$??????..??`: Multiworld seed and slot (for RA with snes9x core)
-* `$7e25a0…bf`: 16B reserved
-* `$7e25c0…ef`: will DMA copy 48B from `$??????..??`: Game seed and settings (auto-tracking; for RA with snes9x core)
-* `$7e25f0…ff`: 8B reserved
+  + 2B reserved (Game -> PC)
+* `$7e2600…2f`: will DMA copy 48B from `$??????..??`: Game seed and settings (auto-tracking; for RA with snes9x core)
+* `$7e2630…3f`: 16B reserved
+* `$7e2640…7f`: will DMA copy 32B from `$??????..??`: Multiworld seed and slot (for RA with snes9x core)
 
 ### Possibly unused RAM
 * `$7e2557` to `$7e2833` seems to be unused
