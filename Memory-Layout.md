@@ -73,9 +73,9 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
   + 2B PC -> Game: Amount
   + 2B PC -> Game: In-game Item ID (Game clears this when ready for the next and increments "last received item ID")
   + 2B reserved (Game -> PC)
-* `$7e2600…2f`: will DMA copy 48B from `$??????..??`: Game seed and settings (auto-tracking; for RA with snes9x core)
+* `$7e2600…2f`: will DMA copy 48B from `$fd0000…2f`: Game seed and settings (auto-tracking; for RA with snes9x core)
 * `$7e2630…3f`: 16B reserved
-* `$7e2640…7f`: will DMA copy 32B from `$??????..??`: Multiworld seed and slot (for RA with snes9x core)
+* `$7e2640…7f`: will DMA copy 64B from `$fd0040…7f`: Multiworld seed and slot (for RA with snes9x core)
 
 ### Possibly unused RAM
 * `$7e2557` to `$7e2833` seems to be unused
