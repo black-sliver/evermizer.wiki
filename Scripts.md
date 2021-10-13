@@ -1,8 +1,8 @@
 SoE uses scripts with custom instructions (byte code) for things like opening chests, dialog, etc.
 
-Active scripts are stored in `$7e28fc` onward with 0x4f bytes per script.
+Active scripts are stored in `$7e28fc` onward with 0x4f bytes per script "slot".
 * Bytes `+0..+2` are script's current instruction address (as 24bit bus address).
-* Byte `+3` defines if the script (slot) status (e.g. filled/active).
+* Byte `+3` defines the script's status (e.g. filled/active).
 
 Scripts are being added to the list through code at `$8ccf18` (`JSL` there).
 * Address (`+0..+2`) is set from `$26..$28 + #$920000` excluding lower half banks by shifting `#$8000` bit [1].
