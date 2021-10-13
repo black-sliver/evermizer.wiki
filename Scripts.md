@@ -1,5 +1,3 @@
-# Scripts
-
 SoE uses scripts with custom instructions (byte code) for things like opening chests, dialog, etc.
 
 Active scripts are stored in `$7e28fc` onward with 0x4f bytes per script.
