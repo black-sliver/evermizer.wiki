@@ -68,11 +68,11 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 * `$7e2570…74`: 35 bits = 5 bytes for alchemy checks (set when checking alchemist, order of vanilla spells, required for multiworld) in v040?
 * `$7e2575…76`: multiworld "last received item index" for resync
 * `$7e2577…7f`: reserved for multiworld communication
-  + 1B PC -> Game: Start. set to non-zero to schedule the script using the values below
+  + 1B reserved
   + 2B PC -> Game: Received item index (Game should ignore the item if != last received +1 and PC should resync)
   + 2B PC -> Game: Amount
   + 2B PC -> Game: In-game Item ID (Game clears this when ready for the next and increments "last received item index")
-  + 2B reserved (Game -> PC)
+  + 2B PC -> Game: Start transaction. Set to non-zero to schedule the script using the values below
 * `$7e2600…2f`: will DMA copy 48B from `$fd0000…2f`: Game seed and settings (auto-tracking; for RA with snes9x core)
 * `$7e2630…3f`: 16B reserved
 * `$7e2640…7f`: will DMA copy 64B from `$fd0040…7f`: Multiworld seed and slot (for RA with snes9x core)
