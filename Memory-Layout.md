@@ -32,6 +32,8 @@ see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:RO
 * `$fd0040…7f`: 64B multiworld seed and slot, will be copied to `$7e2640…7f`:
   + 32 bytes UTF8 seed string (**optional** null termination)
   + 32 byte UTF8 slot name (**optional** null termination)
+* `$fd1000`: ASM code patched into `$c084a3` to support multiworld
+* `$fd8000`: Script scheduled by ASM above to support multiworld
 
 
 ## RAM Layout
