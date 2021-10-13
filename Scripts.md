@@ -10,6 +10,6 @@ Scripts are being added to the list through code at `$8ccf18` (`JSL` there).
 * Script arguments (and caller?) are copied from `$7e0e80..93` to `+0x0f..0x22`.
 
 
-[1] basically 000bbbbb baaaaaaa aaaaaaaa becomes #$920000 + 00bbbbbb 1aaaaaaa aaaaaaaa\
-This is due to how continuous bus addressing in hirom works.\
+[1] basically `000bbbbb baaaaaaa aaaaaaaa` becomes `#$920000 + 00bbbbbb 1aaaaaaa aaaaaaaa`\
+This is due to how continuous rom addressing in hirom works.\
 For example `$000000` becomes `$928000`, `$008000` becomes `$938000`.
