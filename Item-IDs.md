@@ -73,7 +73,7 @@ see [patches/gourdomizer_drops.txt](../blob/master/patches/gourdomizer_drops.txt
  * Most NPC drops 
 
 ## Added alchemy item IDs
-None yet. TODO.
+`1000`...`1022` spells in order of vanilla, hole at laser
 
 ## Note
 we have not yet converted boss drops and alchemist to use the same routine as chests
