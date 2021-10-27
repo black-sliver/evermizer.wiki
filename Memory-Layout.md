@@ -86,3 +86,8 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
   * 36 bytes from 7e2533-56 are in use, but can probably be saved/restored to/from SRAM without side effects
   * see above for how we map added bytes
   * for now we reserve 32 bytes `$7e2557…76`, 19 bytes from the back occupied, 13 from front still free
+
+## Pending ROM Layout changes
+* `$b08000…$b082ff`: alchemists' drops
+* `$b08300…$b80700`: jukebox (musicmizer)
+* `$b18951…???`: extended item drops (now includes alchemy and boss drops)
