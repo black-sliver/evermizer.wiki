@@ -3,8 +3,8 @@ Drops are defined as type,index. Generated (script) code which will be a call to
 
 ## Gourds (chest drops)
 `gourds.csv` lists all chests, pots and gourds. From this file, patches are generated for each vanilla gourds to
-1. replace the original drop (`gourd_data[]`)
-2. set up variables as if it was the original drop (`gourd_drops_data[]`)
+1. replace the original drop (adding a CALL to set the drop, see `gourd_data[]`)
+2. set up variables as if it was the original drop (at an arbitrary address, see `gourd_drops_data[]`)
 
 If a chest is looted, the chest's patched code path (1) is run, from which it jumps to any other patched-in setup function (2).
 After setting up the values, the regular "loot gourd" function can be called.
