@@ -12,9 +12,9 @@ After setting up the values, the regular "loot gourd" function can be called.
 
 ## Alchemists
 Starting with v040 spells are regular items `0x1000…0x1022`. They are added in `patches/gourdomizer_drops.txt`.\
-All alchemy flags are replaced by new alchemy location flags (based on `alchemy_locations[]` in `data.h`).\
+All alchemy flags are replaced by new alchemy location flags (based on `alchemy_locations[]` in `data.h`), see [RAM Layout](Memory-Layout#ram-layout).\
 All alchemists are rewritten to jump to a function that rewards the drop in `patches/alchemy_rando_drops.txt`.\
-Alchemy drops are two parts: 1. jump to a function that sets up variables (compatible to gourds), 2. call a "loot alchemy" function **<- TODO**
+Alchemy drops are two parts: 1. jump to a function that sets up variables (compatible to gourds), 2. call a "loot alchemy" function.
 
 ## Boss drops
 *TBD*
