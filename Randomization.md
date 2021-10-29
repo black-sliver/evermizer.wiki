@@ -1,5 +1,6 @@
 ## New randomization (v40)
-Drops are defined as type,index. Generated (script) code which will be a call to a function that sets up variables to give what type,index would normally reward.
+Drops are defined as type,index. Generated (script) code (call to a function that sets up variables) sets what type,index would normally reward.\
+Type is one of alchemy, boss, gourd. Index is an arbitrary number e.g. CHECK_GOURD,0 is the Gourd #0, CHECK_ALCHEMY,0 is Acid Rain.
 
 ## Gourds (chest drops)
 `gourds.csv` lists all chests, pots and gourds. From this file, patches are generated for each vanilla gourds to
