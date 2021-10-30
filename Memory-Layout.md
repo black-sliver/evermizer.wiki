@@ -90,4 +90,5 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 ## Pending ROM Layout changes
 * `$b08000…$b082ff`: alchemists' drops
 * `$b08300…$b80700`: jukebox (musicmizer)
+* `$b1d200…???`: special item drop setup scripts ("remote item")
 * `$b18951…???`: extended item drops (now includes alchemy and boss drops)
