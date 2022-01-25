@@ -95,4 +95,4 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 
 ## SRAM
 We allocate from back of the 8KB SRAM
-* `$a07ffe`: Remote effect flag (1 = "DeathLink") (or `$207ffe`, SRAM `$1ffe`)
+* `$a07ffe…$a07fff`: Remote effect flag (1 = "DeathLink") (or `$207ffe`, SRAM `$1ffe`)
