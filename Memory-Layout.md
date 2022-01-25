@@ -78,7 +78,6 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 * `$7e2600…2f`: will DMA copy 48B from `$fd0000…2f`: Game seed and settings (auto-tracking; for RA with snes9x core)
 * `$7e2630…3f`: 16B reserved
 * `$7e2640…7f`: will DMA copy 64B from `$fd0040…7f`: Multiworld seed and slot (for RA with snes9x core)
-* `$7e2680`: Remote effect flag (1 = "DeathLink")
 
 ### Possibly unused RAM
 * `$7e2557` to `$7e2833` seems to be unused
@@ -93,3 +92,7 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 * `$b08300…$b80700`: jukebox (musicmizer)
 * `$b1d200…???`: special item drop setup scripts ("remote item")
 * `$b18951…???`: extended item drops (now includes alchemy and boss drops)
+
+## SRAM
+We allocate from back of the 8KB SRAM
+* `$a07ffe`: Remote effect flag (1 = "DeathLink") (or `$207ffe`, SRAM `$1ffe`)
