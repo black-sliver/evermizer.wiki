@@ -13,8 +13,9 @@ This means in major portions of the ROM, we have interleaved data/code and scrip
 
 ### Reserved/used/added addresses
 see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:ROM_map) for existing ROM map
-* `$b08000…$b0806f`: relocated alchemy preselection (patches.h)
-* `$b08070…$b0????`: jukebox (jukebox.txt)
+* `$b08000…$b0822a`: relocated alchemy drops (alchemy_rando_drops.txt)
+* `$b08280…$b082??`: trap item setup scripts (traps.txt)
+* `$b08300…$b0????`: jukebox (jukebox.txt)
 * `$b18000…$b18950`: gourdomizer drop values (gourds.h)
 * `$b18951…$b1dfff`: gourdomizer added items/messages for looting (gourdomizer_drops.txt)
 * `$b1e000…$b1????`: re-enter colosseum holding room code (colosseum.txt)
