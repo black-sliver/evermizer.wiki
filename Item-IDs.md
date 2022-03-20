@@ -25,15 +25,18 @@ see [patches/gourdomizer_drops.txt](../blob/master/patches/gourdomizer_drops.txt
 ### Key Items: 0x0120..0x012f:
     ...
     0125: gauge             Text: 0x05f1    Write $2264|=0x04
-    ...
-    TODO: diamond eye
-    TODO: wheel
+    0126: diamond eye       Text: 0x04ec    Write $2264|=0x01 or 0x02 (first, second)
+    0127: wheel             Text: 0x05bb    Write $2264|=0x08
+    0128: reserved for energy core/fragment
     TODO: queen's key
 ### Trade Items: 0x0130..0x013f:
     0131: amulet of annihilation    Text: 0x17c7    Add to $2517 (word)
 ### Other Drops: 0x0140..0x014f:
     0141: regenerate        Text: 0x0a6b    Write $22db|=0x80
     0142: aura              Text: 0x17c4    Write $22db|=0x40
+### Traps: 0x0150..0x015f:
+    0151: trap #1           Text: TODO      TODO
+    ...
 ### Ammunition:
     01e1: thunderball       Text: 0x2112    Add to $2345
     01e2: particle bomb     Text: 0x2115    Add to $2346
