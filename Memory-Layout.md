@@ -27,7 +27,7 @@ see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:RO
   + 8 bytes seed (64bit int in SNES byte order, so +0 is LSB, +7 is MSB)
   + 3 bytes ASCII version (e.g. `040`)
   + 1 byte reserved `0`
-  + 1 byte flags (`&1` = mystery, `&80` = death link)
+  + 1 byte flags (`&1` = mystery, `&0x80` = death link)
   + up to 35 bytes ASCII settings (null terminated)
 * `$fd0030…3f`: reserved `0`
 * `$fd0040…7f`: 64B multiworld seed and slot, will be copied to `$7e2640…7f`:
