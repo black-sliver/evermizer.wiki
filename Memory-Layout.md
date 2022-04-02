@@ -67,8 +67,8 @@ see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secr
 * `$7e2557…63`: free
 * `$7e2564…6b`: reserved (4 slot multiworld send queue; we'll most likely not use this)
 * `$7e256c…6d`: 4 4bit enums to determine which call bead spells should be visible in the auto-tracker; FIXME: chaos will still have to read the mapping
-* `$7e256e…6f`: will be used to extend market timer in v040
-* `$7e2570…74`: 35 bits = 5 bytes for alchemy checks (set when checking alchemist, order of vanilla spells, required for multiworld) in v040?
+* `$7e256e…6f`: will be used to extend market timer in v042?
+* `$7e2570…74`: 35 bits = 5 bytes for alchemy checks (set when checking alchemist, order of vanilla spells, required for multiworld) in v040
 * `$7e2575…76`: multiworld "expected item index" for resync
 * `$7e2577…7f`: reserved for multiworld communication
   + 1B PC -> Game: Start transaction. Set to non-zero to schedule the script using the values below
