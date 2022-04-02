@@ -35,7 +35,9 @@ see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:RO
   + 32 byte UTF8 slot name (**optional** null termination)
 * `$fd1000`: ASM code patched into `$c084a3` to support multiworld
 * `$fd8000`: Script scheduled by ASM above to support multiworld
-
+* `$fd8100`: Death Link script
+* `$fd8110`: Screen Shake script
+* `$fd8150`: Multiworld "clear state" script
 
 ## RAM Layout
 ### Reserved/used/added addresses
