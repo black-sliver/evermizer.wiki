@@ -16,6 +16,7 @@ see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:RO
 * `$b08000…$b0822a`: relocated alchemy drops (alchemy_rando_drops.txt)
 * `$b08280…$b082??`: trap item setup scripts (traps.txt)
 * `$b08300…$b0????`: jukebox (jukebox.txt)
+* `$b0ff00…$b0ff83`: sniffamizer drop setup scripts (1 per ingredient + iron bracer)
 * `$b18000…$b18950`: gourdomizer drop values (gourds.h)
 * `$b18951…$b1dfff`: gourdomizer added items/messages for looting (gourdomizer_drops.txt)
 * `$b1e000…$b1????`: re-enter colosseum holding room code (colosseum.txt)
