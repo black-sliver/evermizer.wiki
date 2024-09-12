@@ -12,7 +12,7 @@ There are 2 addressing modes:
 This means in major portions of the ROM, we have interleaved data/code and scripts with 0x8000 block size.
 
 ### Reserved/used/added addresses
-see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:ROM_map) for existing ROM map
+see [Data Crystal](https://datacrystal.tcrf.net/wiki/Secret_of_Evermore/ROM_map) for existing ROM map
 * `$b08000…$b0822a`: relocated alchemy drops (alchemy_rando_drops.txt)
 * `$b08280…$b082??`: trap item setup scripts (traps.txt)
 * `$b08300…$b0????`: jukebox (jukebox.txt)
@@ -42,7 +42,7 @@ see [Data Crystal](https://datacrystal.romhacking.net/wiki/Secret_of_Evermore:RO
 
 ## RAM Layout
 ### Reserved/used/added addresses
-see [Data Crystal](https://datacrystal.romhacking.net/wikid/index.php?title=Secret_of_Evermore:RAM_map) for existing RAM map
+see [Data Crystal](https://datacrystal.tcrf.net/wiki/Secret_of_Evermore/RAM_map) for existing RAM map
 * `$7e2353`: 8 new loot flags ("Queen's Key on Boy" in vanilla)
     ```
     Gauge:           &0x01 ^= 07d8 ← number to address in scripts
