@@ -35,6 +35,7 @@ see [Data Crystal](https://datacrystal.tcrf.net/wiki/Secret_of_Evermore/ROM_map)
   + 32 bytes UTF8 seed string (**optional** null termination)
   + 32 byte UTF8 slot name (**optional** null termination)
 * `$fd1000`: ASM code patched into `$c084a3` to support multiworld
+* `$fd1100`: ASM for settings ROM->WRAM copy
 * `$fd8000`: Script scheduled by ASM above to support multiworld
 * `$fd8100`: Death Link script
 * `$fd8110`: Screen Shake script
@@ -79,9 +80,9 @@ see [Data Crystal](https://datacrystal.tcrf.net/wiki/Secret_of_Evermore/RAM_map)
   + 2B PC -> Game: Amount
   + 2B PC -> Game: In-game Item ID (Game clears this when ready for the next and increments "last received item index")
   + 2B Game -> PC: reserved
-* `$7e2600…2f`: will DMA copy 48B from `$fd0000…2f`: Game seed and settings (auto-tracking; for RA with snes9x core)
+* `$7e2600…2f`: will copy 48B from `$fd0000…2f`: Game seed and settings (auto-tracking; for RA with snes9x core)
 * `$7e2630…3f`: 16B reserved
-* `$7e2640…7f`: will DMA copy 64B from `$fd0040…7f`: Multiworld seed and slot (for RA with snes9x core)
+* `$7e2640…7f`: will copy 64B from `$fd0040…7f`: Multiworld seed and slot (for RA with snes9x core)
 
 ### Possibly unused RAM
 * `$7e2557` to `$7e2833` seems to be unused
