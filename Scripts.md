@@ -16,3 +16,11 @@ See [patches/multiworld.txt](https://github.com/black-sliver/evermizer/blob/6295
 [^1]: basically `000bbbbb baaaaaaa aaaaaaaa` becomes `#$920000 + 00bbbbbb 1aaaaaaa aaaaaaaa`\
 This is due to how continuous rom addressing in hirom works.\
 For example `$000000` becomes `$928000`, `$008000` becomes `$938000`.
+
+## Reused scripts
+
+* Mammoth graveyard viper 1-4 death scripts are identical. We change 1-3 to use 4, freeing up
+  * 17d3: *currently unused*
+  * 17d6: *currently unused*
+  * 17d9: *currently unused*
+  * ~~17dc: viper 1-4~~
